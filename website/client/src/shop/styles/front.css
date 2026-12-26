@@ -1,0 +1,14 @@
+.front { position: relative; height: 100svh; min-height: 640px; max-height: 1100px; overflow: hidden; }
+.front-still, .front canvas { position: absolute; inset: 0; width: 100%; height: 100%; } .front-still img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 40%; }
+.front canvas { opacity: 0; touch-action: pan-y; }
+/* It arrives out of focus, and then you see it. */
+.front-still { transition: opacity .3s .5s; } .front[data-live] .front-still { opacity: 0; }
+.front[data-live] canvas { opacity: 1; animation: into-focus 1.3s var(--focus); } @keyframes into-focus { from { opacity: 0; filter: blur(26px); } 30% { opacity: 1; } }
+.front-panel { position: absolute; inset: auto 0 0; display: flex; align-items: center; justify-content: space-between; gap: 26px 60px; padding: clamp(26px, 3.4vw, 50px) var(--side); color: var(--mint); background: var(--ink); border-radius: var(--r) var(--r) 0 0; }
+.front-panel h1 { font-size: clamp(1.9rem, 3.65vw, 4.1rem); max-width: 17em; } .front-panel .row { flex: none; flex-wrap: nowrap; }
+.front-tag { position: absolute; right: var(--side); bottom: calc(100% + 14px); display: grid; color: var(--ink); padding: 10px 20px; border-radius: 22px; border: 2.5px solid var(--ink); background: var(--pale); line-height: 1.25; transition: background-color .2s, opacity .3s; } .front-tag:hover { background: var(--foam); }
+/* Both labels keep their place, so the button does not change size when it changes its mind. */
+.btn-two { display: inline-grid; } .btn-two span { grid-area: 1 / 1; visibility: hidden; } .btn-two [data-shown] { visibility: visible; }
+.front-tag b { font-weight: 650; } .front[data-on] .front-tag { opacity: 0; pointer-events: none; }
+@media (max-width: 1080px) { .front-panel { display: grid; justify-content: stretch; } .front-panel .row { flex-wrap: wrap; } }
+@media (max-width: 560px) { .front-panel { padding: 24px var(--side) 26px; gap: 20px; } .front-panel h1 { font-size: clamp(1.6rem, 7.5vw, 2.2rem); } .front-panel .btn { flex: 1; padding: 0 16px; } }

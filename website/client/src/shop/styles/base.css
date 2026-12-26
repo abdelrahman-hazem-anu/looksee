@@ -1,0 +1,100 @@
+@font-face { font-family: Anybody; src: url(/fonts/anybody.woff2) format('woff2'); font-weight: 100 900; font-stretch: 50% 150%; font-display: swap; }
+@font-face { font-family: Outfit; src: url(/fonts/outfit.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
+
+/* Registered, so the browser can animate it: how far the iris between two pages has opened. */
+@property --iris { syntax: '<length>'; inherits: true; initial-value: 0px; }
+
+:root {
+  --mint: #6deaa5; --pale: #d3f8e4; --foam: #f0fdf6; --ink: #181616; --violet: #7f35ef; --quiet: #1f4c37; --line: rgb(24 22 22 / .2);
+  --focus: cubic-bezier(.22, .8, .16, 1); --in: cubic-bezier(.6, 0, .8, .3); --r: 28px;
+  --side: clamp(16px, 3.4vw, 60px); --notice: 0px; --bar: 86px;
+  /* What the shared pages (bag, checkout, account) are painted with. */
+  --c-ink: var(--ink); --c-quiet: var(--quiet); --c-line: var(--line); --c-field: var(--foam); --c-field-line: #357055; --c-accent: var(--violet); --c-bad: #9b1038; --c-good: #0c5534;
+  --c-r: 20px; --c-panel: var(--pale); --c-pic: var(--mint); --c-toast: var(--ink); --c-toast-ink: var(--pale);
+  color-scheme: light;
+}
+:root:has(.notice) { --notice: 32px; --bar: 118px; }
+*, *::before, *::after { box-sizing: border-box; }
+html { color: var(--ink); background: var(--mint); font: 400 1.0625rem/1.5 Outfit, 'Trebuchet MS', sans-serif; -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--bar) + 16px); -webkit-tap-highlight-color: transparent; }
+html.locked { overflow: hidden; scrollbar-gutter: stable; }
+html, body { overflow-x: clip; }
+body { margin: 0; min-height: 100dvh; }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+img, canvas, svg { display: block; max-width: 100%; }
+img { height: auto; }
+button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 12px; }
+::selection { background: var(--violet); color: #fff; }
+
+h1, h2 { font: 800 1em/.98 Anybody, 'Arial Black', sans-serif; font-stretch: 150%; letter-spacing: -.035em; text-wrap: balance; }
+h1 { font-size: clamp(2.05rem, 4.7vw, 4.9rem); }
+h2 { font-size: clamp(1.75rem, 3.7vw, 3.7rem); }
+h3 { font-weight: 650; font-size: 1.2rem; line-height: 1.25; letter-spacing: -.01em; }
+.quiet { color: var(--quiet); }
+.lead { font-size: clamp(1.1rem, 1.4vw, 1.32rem); line-height: 1.42; max-width: 42ch; text-wrap: pretty; }
+.num { font-variant-numeric: tabular-nums; }
+.skip { position: fixed; left: 12px; top: -80px; z-index: 100; background: var(--violet); color: #fff; padding: 12px 20px; border-radius: 99px; font-weight: 600; }
+.skip:focus { top: 12px; }
+.sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.wrap { width: min(1400px, 100% - 2 * var(--side)); margin-inline: auto; }
+.head-row { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 14px 40px; }
+
+/* The line under a link comes into focus while you point at it. */
+.link { font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .26em; text-decoration-color: color-mix(in srgb, currentColor 42%, transparent); transition: text-decoration-color .3s, text-underline-offset .4s var(--focus); }
+.link:hover { text-decoration-color: currentColor; text-underline-offset: .16em; }
+
+/* Buttons open like an iris, from the place where the pointer came in. */
+.btn { position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: .55em; min-height: 56px; padding: 0 30px; overflow: hidden; border: 2.5px solid var(--ink); border-radius: 99px; font-weight: 600; line-height: 1.1; text-align: center; color: var(--ink); background: transparent; transition: color .22s, opacity .2s, transform .2s var(--focus), border-color .2s; }
+.btn::before { content: ''; position: absolute; z-index: -1; left: var(--mx, 50%); top: var(--my, 50%); width: 230%; aspect-ratio: 1; border-radius: 50%; background: var(--ink); translate: -50% -50%; transform: scale(0); transition: transform .55s var(--focus); }
+.btn-main { color: #fff; background: var(--violet); border-color: var(--violet); }
+.btn-small { min-height: 46px; padding: 0 22px; font-size: 1rem; }
+.btn:hover, .btn:focus-visible { color: var(--mint); border-color: var(--ink); } .btn:hover::before, .btn:focus-visible::before { transform: none; }
+.btn:focus-visible { border-radius: 99px; } .btn:active { transform: scale(.97); }
+.btn[disabled], .btn[aria-disabled=true] { opacity: .5; cursor: not-allowed; } .btn[disabled]:hover { color: inherit; } .btn-main[disabled]:hover { color: #fff; border-color: var(--violet); } .btn[disabled]::before { display: none; }
+.dark .btn { border-color: var(--mint); color: var(--mint); } .dark .btn::before { background: var(--mint); } .dark .btn:is(:hover, :focus-visible) { color: var(--ink); border-color: var(--mint); }
+.dark .btn-main { color: #fff; border-color: var(--violet); } .dark :focus-visible { outline-color: var(--mint); }
+.btn-plain { min-height: 44px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .26em; text-decoration-color: color-mix(in srgb, currentColor 42%, transparent); }
+.btn-plain:hover { text-decoration-color: currentColor; }
+
+/* Tick boxes are lenses: empty, or violet with a spot of light. */
+input[type=checkbox], input[type=radio] { appearance: none; width: 24px; height: 24px; flex: none; margin: 0; border: 2px solid var(--quiet); border-radius: 50%; background: var(--foam); cursor: pointer; transition: border-color .2s, box-shadow .35s var(--focus); }
+input:is([type=checkbox], [type=radio]):checked { border-color: var(--ink); box-shadow: inset 0 0 0 12px var(--violet); background: radial-gradient(circle at 34% 30%, #fff 0 2.2px, transparent 2.8px), var(--violet); box-shadow: 0 0 0 2px var(--violet); }
+label:hover > input:is([type=checkbox], [type=radio]) { border-color: var(--ink); }
+
+/* Panels. While one is open, the page behind it goes out of focus. */
+.sheet::backdrop { background: rgb(24 60 42 / .34); backdrop-filter: blur(7px); animation: defocus .5s both; } .sheet[data-closing]::backdrop { animation: refocus .28s both; }
+@keyframes defocus { from { background: transparent; backdrop-filter: blur(0); } } @keyframes refocus { to { background: transparent; backdrop-filter: blur(0); } }
+.bag { background: var(--pale); border-radius: var(--r) 0 0 var(--r); animation: slide-in .6s var(--focus) both; } .bag[data-closing] { animation: slide-out .28s var(--in) both; }
+@keyframes slide-in { from { transform: translateX(100%); } } @keyframes slide-out { to { transform: translateX(100%); } }
+.bag-head h2 { font-size: 1.7rem; } .close { border-radius: 50%; } .close:hover { background: var(--mint); }
+.line-pic { height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 22px; } .order-pics img { object-fit: cover; border-radius: 50%; box-shadow: 0 0 0 2px var(--ink); }
+.step { border-top: 2.5px solid var(--ink); } .step:last-child { border-bottom: 2.5px solid var(--ink); } .step[data-state=todo] { border-color: var(--line); } .step[data-state=todo] h2 { color: #2f7a56; }
+.promo-row .btn { padding: 0 22px; } .qty, .promo-on, .peek { border-radius: 99px; } .promo input { border-radius: 99px; }
+.page h1 { font-size: clamp(2.05rem, 4.6vw, 4.6rem); } .page h2 { letter-spacing: -.03em; }
+.price-cut { font-size: .92em; line-height: 1.3; padding: 1px 10px 2px; border-radius: 99px; background: var(--ink); color: var(--mint); } .price { font-weight: 600; } .price-was { font-weight: 400; }
+.low-sheet { width: min(980px, 100%); max-width: none; margin: auto auto 0; padding: 0; border: 0; border-radius: var(--r) var(--r) 0 0; color: var(--ink); background: var(--pale); animation: rise .55s var(--focus) both; } .low-sheet[data-closing] { animation: sink .26s var(--in) both; }
+@keyframes rise { from { transform: translateY(100%); } } @keyframes sink { to { transform: translateY(100%); } }
+.low-in { display: grid; gap: 14px; padding: 0 clamp(18px, 3vw, 40px) 34px; } .low-in .bag-head { padding: 20px 0 0; }
+
+/* From page to page: the old one goes out of focus, the new one opens like an iris with a violet rim, where you pressed. */
+.iris { position: fixed; inset: 0; z-index: 95; pointer-events: none; }
+html[data-moving] .iris { view-transition-name: iris; }
+::view-transition-old(root), ::view-transition-new(root) { mix-blend-mode: normal; animation: none; }
+html[data-moving=page]::view-transition-old(root), html[data-moving=back]::view-transition-old(root) { animation: blur-out .62s ease both; }
+html[data-moving=page]::view-transition-new(root) { animation: open-up .78s cubic-bezier(.6, .02, .3, 1) both; }
+html[data-moving=back]::view-transition-new(root) { animation: come-clear .5s ease both; }
+::view-transition-old(iris), ::view-transition-new(iris) { display: none; }
+::view-transition-group(iris) { animation: none; inset: 0; width: 100vw; height: 100vh; transform: none; z-index: 2; }
+html[data-moving=page]::view-transition-group(iris) { animation: rim .78s cubic-bezier(.6, .02, .3, 1) both; background: radial-gradient(circle at var(--tap-x, 50vw) var(--tap-y, 50vh), transparent calc(var(--iris) - 1px), var(--ink) var(--iris) calc(var(--iris) + 9px), var(--violet) calc(var(--iris) + 10px) calc(var(--iris) + 30px), transparent calc(var(--iris) + 31px)); }
+@keyframes blur-out { to { filter: blur(14px); transform: scale(1.03); } }
+@keyframes come-clear { from { opacity: 0; filter: blur(12px); } }
+@keyframes open-up { from { clip-path: circle(0 at var(--tap-x, 50vw) var(--tap-y, 50vh)); } to { clip-path: circle(150vmax at var(--tap-x, 50vw) var(--tap-y, 50vh)); } }
+@keyframes rim { from { --iris: 0px; } to { --iris: 150vmax; } }
+::view-transition-group(pair) { animation-duration: .7s; animation-timing-function: var(--focus); z-index: 3; }
+::view-transition-old(pair), ::view-transition-new(pair) { height: 100%; width: 100%; object-fit: cover; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }

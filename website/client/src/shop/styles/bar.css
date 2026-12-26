@@ -1,0 +1,46 @@
+/* The bar is a pair of glasses: two rims, and the menu on the bridge between them. */
+.notice { position: absolute; inset: 0 0 auto; height: var(--notice); display: grid; place-items: center; padding: 0 12px; color: var(--mint); background: var(--ink); font-size: .93rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bar { position: fixed; z-index: 40; inset: 0 0 auto; pointer-events: none; transition: transform .55s var(--focus); } .bar > * { pointer-events: auto; }
+.bar[data-away] { transform: translateY(-140px); }
+.specs-bar { position: relative; display: flex; align-items: center; width: min(1400px, 100% - 2 * var(--side)); margin: calc(var(--notice) + 14px) auto 0; pointer-events: none; } .specs-bar > * { pointer-events: auto; }
+.rim { position: relative; z-index: 1; display: flex; align-items: center; height: 60px; padding: 0 24px; border: 5px solid var(--ink); border-radius: 30px; background: var(--pale); }
+.logo { display: inline-flex; align-items: center; font: 900 1.5rem/1 Anybody, 'Arial Black', sans-serif; font-stretch: 118%; letter-spacing: -.05em; }
+.logo svg { width: 1.94em; height: 1em; margin: .06em .05em 0 .07em; overflow: visible; fill: var(--violet); stroke: currentColor; stroke-width: 4.6; } .logo path { fill: none; }
+.rim-logo svg circle { transform-box: fill-box; transform-origin: center; animation: blink 7s 3s infinite; } @keyframes blink { 0%, 96%, 100% { transform: none; } 98% { transform: scaleY(.08); } }
+.bridge { flex: 1; display: flex; justify-content: center; height: 44px; margin: 0 -6px; padding: 0 14px; border-block: 5px solid var(--ink); background: var(--pale); }
+.bridge a, .rim-tools a, .rim-tools button { position: relative; isolation: isolate; display: inline-flex; align-items: center; height: 100%; padding: 0 clamp(10px, 1.25vw, 20px); font-weight: 560; white-space: nowrap; overflow: hidden; transition: color .2s; }
+.bridge a::before, .rim-tools a::before, .rim-tools button::before { content: ''; position: absolute; z-index: -1; left: var(--mx, 50%); top: var(--my, 50%); width: 230%; aspect-ratio: 1; border-radius: 50%; background: var(--ink); translate: -50% -50%; transform: scale(0); transition: transform .5s var(--focus); }
+.bridge a:hover, .rim-tools a:hover, .rim-tools button:hover { color: var(--mint); } .bridge a:hover::before, .rim-tools a:hover::before, .rim-tools button:hover::before { transform: none; }
+.bridge a[aria-current]::after { content: ''; position: absolute; left: 50%; bottom: 1px; width: 22px; height: 4px; border-radius: 4px; background: var(--violet); translate: -50% 0; }
+.bridge a:focus-visible, .rim-tools :focus-visible { outline-offset: -4px; border-radius: 16px; }
+.rim-tools { padding: 0; overflow: hidden; } .rim-tools > * + * { border-left: 2px solid var(--line); }
+.bag-btn { gap: 9px; } .bag-btn b { display: grid; place-items: center; min-width: 27px; height: 27px; padding: 0 7px; border-radius: 99px; font-weight: 600; font-size: .95rem; box-shadow: inset 0 0 0 2px var(--ink); transition: box-shadow .2s; } .bag-btn[data-full] b { color: #fff; background: var(--violet); box-shadow: 0 0 0 2px var(--ink); } .bag-btn:hover b { box-shadow: inset 0 0 0 2px var(--mint); } .bag-btn[data-bump] b { animation: bump .7s var(--focus); } @keyframes bump { 30% { transform: scale(1.5); } }
+.menu-btn { display: none !important; }
+
+/* The menu on small screens is an eye chart: every line is smaller than the one above. */
+.menu { width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; color: var(--ink); background: var(--mint); animation: open-menu .65s cubic-bezier(.6, .02, .3, 1) both; } .menu[data-closing] { animation: open-menu .34s ease reverse both; }
+@keyframes open-menu { from { clip-path: circle(0 at calc(100% - 60px) 60px); } to { clip-path: circle(150vmax at calc(100% - 60px) 60px); } }
+.menu-in { display: grid; align-content: space-between; min-height: 100%; padding: 14px var(--side) max(22px, env(safe-area-inset-bottom)); gap: 20px; }
+.menu-top { display: flex; align-items: center; justify-content: space-between; min-height: 60px; }
+.menu nav { display: grid; } .menu nav a { display: flex; align-items: center; min-height: 44px; font-family: Anybody, sans-serif; font-weight: 800; font-stretch: 150%; line-height: 1.14; letter-spacing: -.04em; animation: sharpen .6s calc(.12s + var(--i) * .05s) both; } @keyframes sharpen { from { filter: blur(14px); opacity: 0; } }
+.menu nav a[aria-current] { color: var(--violet); color: #5a1cc0; }
+
+@media (max-width: 1040px) {
+  .bridge a, .on-wide { display: none !important; } .bridge { height: 5px; padding: 0; border: 0; background: var(--ink); translate: 0 -5px; } .menu-btn { display: inline-flex !important; }
+}
+@media (max-width: 560px) { .rim { height: 54px; padding: 0 18px; border-width: 4px; } .rim-tools { padding: 0; } .rim-tools button { padding: 0 15px; } .logo { font-size: 1.25rem; } .bridge { height: 4px; } :root { --bar: 78px; } :root:has(.notice) { --bar: 108px; --notice: 30px; } .notice { font-size: .86rem; } .specs-bar { margin-top: calc(var(--notice) + 11px); } }
+
+.dark { --c-ink: var(--mint); --c-quiet: #a5d9bf; --c-line: rgb(109 234 165 / .24); --c-field: #26211f; --c-field-line: #7fb89b; --c-bad: #ff9ab6; --c-good: var(--mint); --quiet: #a5d9bf; --line: rgb(109 234 165 / .24); }
+
+/* The end of every page is an eye chart as well. */
+.foot { position: relative; overflow: hidden; color: var(--mint); background: var(--ink); border-radius: var(--r) var(--r) 0 0; padding: clamp(40px, 5vw, 80px) 0 30px; }
+.chart { display: grid; gap: clamp(12px, 1.5vw, 22px); }
+.chart > * { display: grid; grid-template-columns: 1fr 44px; align-items: center; gap: 20px; } .chart > * > :first-child { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px clamp(16px, 2.4vw, 40px); text-align: center; min-width: 0; grid-column: 1; padding-left: 64px; }
+.chart .chart-no { font: 400 .86rem/1 Outfit, sans-serif; letter-spacing: 0; color: #9fd6bb; text-align: right; font-variant-numeric: tabular-nums; }
+.chart-big { font: 900 clamp(4.4rem, 17vw, 17rem)/.8 Anybody, sans-serif; font-stretch: 150%; letter-spacing: -.05em; } .chart-two { font: 850 clamp(2.1rem, 7.6vw, 7.6rem)/.9 Anybody, sans-serif; font-stretch: 150%; letter-spacing: -.045em; }
+.chart-three { font: 700 clamp(1.25rem, 2.7vw, 2.7rem)/1.15 Anybody, sans-serif; font-stretch: 140%; letter-spacing: -.03em; } .chart-four { font-size: clamp(1.05rem, 1.5vw, 1.45rem); font-weight: 560; } .chart-five { font-size: 1.05rem; } .chart-six { font-size: .95rem; } .chart-seven { font-size: .8rem; }
+.chart a { display: inline-flex; align-items: center; min-height: 32px; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: .08em; text-underline-offset: .18em; transition: text-decoration-color .25s; } .chart a:hover { text-decoration-color: currentColor; }
+.foot :focus-visible { outline-color: var(--mint); }
+/* The lower lines wait out of focus until you come closer. */
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) { .chart > * > :first-child { animation: near linear both; animation-timeline: view(); animation-range: entry 0% cover 24%; } @keyframes near { from { filter: blur(calc(6px)); opacity: .5; } } } }
+@media (max-width: 700px) { .chart > * { grid-template-columns: 1fr; } .chart > * > :first-child { padding-left: 0; } .chart-no { display: none; } .chart-three > :first-child { gap: 2px 20px; } }
